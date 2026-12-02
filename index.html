@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[COMPANY] — Junk removal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--accent:#E4572E}
+body{margin:0;background:#ECE8DF}
+[hidden]{display:none !important}
+a{color:#171614}a:hover{color:#5C5850}
+*{box-sizing:border-box}
+.disp{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.navlink{text-decoration:none;font-size:14px;padding:12px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.navlink:hover{border-bottom-color:#171614;color:#171614}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:2px;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #171614;cursor:pointer;transition:transform .15s ease, background .2s}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:#171614;color:#ECE8DF}.btn-ink:hover{background:#34322E;color:#ECE8DF}
+.btn-line{background:transparent;color:#171614}.btn-line:hover{background:#E2DDD2;color:#171614}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.chart{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.chart-left{border-right:1px solid #171614}
+.row{width:100%;border:0;border-bottom:1px solid #C9C3B6;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 24px 20px 0;text-align:left;cursor:pointer;font:inherit;transition:background .2s,color .2s}
+.row[aria-pressed=false]:hover{background:#E2DDD2 !important}
+.fill{transition:height .5s cubic-bezier(.2,.7,.2,1)}
+.trucks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.take{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.quote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.field{width:100%;background:transparent;border:0;border-bottom:1px solid #6E6A62;color:#ECE8DF;font-family:'Archivo',sans-serif;font-size:18px;padding:10px 0 12px;border-radius:0;outline:none;transition:border-color .2s}
+.field:focus{border-bottom-color:#E4572E}
+.field[aria-invalid=true]{border-bottom-color:#FF9B7A}
+select.field option{color:#171614}
+.drop{display:flex;align-items:center;gap:16px;border:1px dashed #6E6A62;padding:18px 20px;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover{border-color:#ECE8DF;background:#201F1C}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn-accent{background:#E4572E;border-color:#E4572E;color:#171614}.btn-accent:hover{background:#F06A42;color:#171614}
+.btn-accent[disabled]{background:#6E6A62;border-color:#6E6A62;cursor:progress}
+.bar{height:2px;background:#34322E;overflow:hidden;position:relative}
+.bar::after{content:'';position:absolute;left:-40%;top:0;bottom:0;width:40%;background:#E4572E;animation:slide 1s linear infinite}
+@keyframes slide{to{left:100%}}
+:focus-visible{outline:2px solid #E4572E;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+@media (max-width:980px){.hero-top,.chart,.quote{grid-template-columns:1fr}.chart-left{border-right:0;border-bottom:1px solid #171614}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.take{grid-template-columns:1fr;gap:32px}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-sm{display:none !important}}
+@media (max-width:600px){.wrap{padding:0 20px}.steps,.pair,.trucks{grid-template-columns:1fr}.trucks{gap:24px}}
+</style>
+</head>
+<body>
+<div id="top" style="width: 100%; background: #ECE8DF; color: #171614; font-family: 'Archivo', sans-serif; font-size: 16px; line-height: 1.5">
+
+<!-- NAV -->
+<header style="border-bottom: 1px solid #171614">
+<nav aria-label="Main" class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; flex-wrap: wrap">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<a href="#top" style="text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; font-variation-settings: 'wdth' 100">[COMPANY]</a>
+<span class="mono hide-sm" style="font-size: 12px; color: #5C5850">Junk removal / [SERVICE AREA]</span>
+</div>
+<div style="display: flex; align-items: center; gap: 32px">
+<a class="navlink hide-sm" href="#sizes">Load sizes</a>
+<a class="navlink hide-sm" href="#how">How it works</a>
+<a class="navlink hide-sm" href="#take">What we take</a>
+<a class="btn btn-ink" href="#quote">Get a price</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO + LOAD CHART -->
+<section id="sizes" style="padding: 72px 0 0">
+<div class="wrap">
+<div class="hero-top" style="padding-bottom: 56px">
+<h1 class="disp" style="margin: 0; font-size: clamp(64px, 10.5vw, 156px); line-height: 0.84">Point at it.<br>It's gone.</h1>
+<div style="display: flex; flex-direction: column; gap: 24px; padding-bottom: 8px">
+<p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 440px">Two guys, two pickups, [SERVICE AREA]. You pay for the space your stuff takes up in the bed — pick a load below to see the price.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a class="btn btn-ink" href="#quote">Get a price</a>
+<a class="btn btn-line" href="sms:[PHONE]">Text a photo</a>
+</div>
+</div>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #171614; padding: 14px 0">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase">01 / Load chart</span>
+<span class="mono" style="font-size: 12px; color: #5C5850">Flat price per load. Labor, hauling and dump fees included.</span>
+</div>
+
+<div class="chart" style="border-top: 1px solid #171614; border-bottom: 1px solid #171614">
+<div class="chart-left" id="rows" role="group" aria-label="Load size"></div>
+
+<div style="padding: 40px 0 40px 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<div class="trucks" id="trucks" aria-hidden="true"></div>
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap" aria-live="polite">
+<div style="max-width: 400px">
+<div class="disp" style="font-size: 44px; line-height: 0.95"><span id="sel-name"></span></div>
+<div style="font-size: 16px; color: #5C5850; margin-top: 10px">Fits roughly: <span id="sel-fits"></span></div>
+</div>
+<div style="text-align: right">
+<div class="mono" style="font-size: 12px; color: #5C5850; text-transform: uppercase; letter-spacing: 0.06em">Price</div>
+<div class="mono" style="font-size: 32px; font-weight: 500"><span id="sel-price"></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="padding: 112px 0 0">
+<div class="wrap">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 48px">
+<h2 class="disp" style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 0.9">From photo<br>to bare floor.</h2>
+<span class="mono" style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase">02 / How it works</span>
+</div>
+<ol class="steps" style="list-style: none; margin: 0; padding: 0; border-top: 2px solid #171614">
+<li style="position: relative; padding: 32px 32px 0 0">
+<span style="position: absolute; left: 0; top: -7px; width: 12px; height: 12px; background: #171614"></span>
+<div class="mono" style="font-size: 13px; color: #5C5850">01</div>
+<h3 style="margin: 12px 0 8px; font-size: 24px; font-weight: 600">Send photos</h3>
+<p style="margin: 0; color: #5C5850; max-width: 260px">Text or upload a few pictures of what's going. No walkthrough needed.</p>
+</li>
+<li style="position: relative; padding: 32px 32px 0 0">
+<span style="position: absolute; left: 0; top: -7px; width: 12px; height: 12px; background: #171614"></span>
+<div class="mono" style="font-size: 13px; color: #5C5850">02</div>
+<h3 style="margin: 12px 0 8px; font-size: 24px; font-weight: 600">Get a flat price</h3>
+<p style="margin: 0; color: #5C5850; max-width: 260px">We size the load against the chart and text you a number. [RESPONSE TIME].</p>
+</li>
+<li style="position: relative; padding: 32px 32px 0 0">
+<span style="position: absolute; left: 0; top: -7px; width: 12px; height: 12px; background: #171614"></span>
+<div class="mono" style="font-size: 13px; color: #5C5850">03</div>
+<h3 style="margin: 12px 0 8px; font-size: 24px; font-weight: 600">We carry it out</h3>
+<p style="margin: 0; color: #5C5850; max-width: 260px">Basement, attic, backyard — wherever it sits. You don't lift anything.</p>
+</li>
+<li style="position: relative; padding: 32px 32px 0 0">
+<span style="position: absolute; left: 0; top: -7px; width: 12px; height: 12px; background: var(--accent); outline: 2px solid #171614"></span>
+<div class="mono" style="font-size: 13px; color: #5C5850">04</div>
+<h3 style="margin: 12px 0 8px; font-size: 24px; font-weight: 600">Swept clean</h3>
+<p style="margin: 0; color: #5C5850; max-width: 260px">We sweep the spot before we leave. Pay when the space is empty.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<!-- WHAT WE TAKE -->
+<section id="take" style="padding: 112px 0">
+<div class="wrap">
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #171614; padding: 14px 0 40px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase">03 / What we take</span>
+<span style="font-size: 15px; color: #5C5850">Not sure about something? <a href="sms:[PHONE]">Text us a photo.</a></span>
+</div>
+<div class="take">
+<div>
+<h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 600; display: flex; gap: 12px; align-items: baseline"><span class="mono" style="font-size: 15px">+</span>Yes</h3>
+<ul style="list-style: none; margin: 0; padding: 0; font-size: 17px">
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Furniture and mattresses</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Appliances</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Boxes, bags, general clutter</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Electronics and TVs</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Yard waste and brush</li>
+</ul>
+</div>
+<div>
+<h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 600; display: flex; gap: 12px; align-items: baseline"><span class="mono" style="font-size: 15px">?</span>Ask first</h3>
+<ul style="list-style: none; margin: 0; padding: 0; font-size: 17px">
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Pianos and hot tubs</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Construction debris</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Tires</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Anything over [WEIGHT LIMIT]</li>
+</ul>
+</div>
+<div>
+<h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 600; display: flex; gap: 12px; align-items: baseline"><span class="mono" style="font-size: 15px">×</span>Can't take</h3>
+<ul style="list-style: none; margin: 0; padding: 0; font-size: 17px; color: #5C5850">
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Paint, solvents, chemicals</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Propane and gas tanks</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Asbestos</li>
+<li style="border-bottom: 1px solid #C9C3B6; padding: 12px 0">Medical waste</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- QUOTE -->
+<section id="quote" style="background: #171614; color: #ECE8DF; padding: 96px 0 104px">
+<div class="wrap quote">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<span class="mono" style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #B8B2A6">04 / Get a price</span>
+<h2 class="disp" style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 0.9">Send the pile.<br>Get a number.</h2>
+<p style="margin: 0; font-size: 17px; color: #B8B2A6; max-width: 380px">Photos make the price exact. No photos? We'll give a range and confirm on site.</p>
+<div style="border-top: 1px solid #34322E; padding-top: 20px; display: flex; flex-direction: column; gap: 6px">
+<span class="mono" style="font-size: 12px; color: #B8B2A6">Rather call?</span>
+<a href="tel:[PHONE]" style="color: #ECE8DF; font-size: 24px; font-weight: 600; text-decoration: none">[PHONE]</a>
+</div>
+</div>
+
+<div>
+<div id="sent" hidden>
+<div role="status" style="border-top: 2px solid #ECE8DF; padding-top: 40px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" fill="none" stroke="#E4572E" stroke-width="2"></rect><path d="M14 25 L21 32 L35 16" fill="none" stroke="#ECE8DF" stroke-width="2.5"></path></svg>
+<h3 class="disp" style="margin: 0; font-size: 48px; line-height: 0.95">Got it.</h3>
+<p style="margin: 0; font-size: 18px; color: #B8B2A6; max-width: 460px">We'll text <span id="sent-phone"></span> with a price for the <span id="sent-size"></span> load. [RESPONSE TIME].</p>
+<button type="button" id="reset" class="btn" style="background: transparent; color: #ECE8DF; border-color: #6E6A62">Start another quote</button>
+</div>
+</div>
+<form id="qform" novalidate style="display: flex; flex-direction: column; gap: 32px; border-top: 2px solid #ECE8DF; padding-top: 32px">
+<div class="pair">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label class="mono" for="q-name" style="font-size: 12px; color: #B8B2A6">Name</label>
+<input id="q-name" class="field" type="text" autocomplete="name" placeholder="First name is fine">
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label class="mono" for="q-phone" style="font-size: 12px; color: #B8B2A6">Mobile number</label>
+<input id="q-phone" class="field" type="tel" autocomplete="tel" inputmode="tel" placeholder="(203) 555-0142" aria-invalid="false" aria-describedby="q-phone-err">
+<span id="q-phone-err" hidden style="font-size: 14px; color: #FF9B7A; margin-top: 6px">Enter a 10-digit number so we can text the price back.</span>
+</div>
+</div>
+<div class="pair">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label class="mono" for="q-zip" style="font-size: 12px; color: #B8B2A6">ZIP or town</label>
+<input id="q-zip" class="field" type="text" autocomplete="postal-code" placeholder="06830">
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label class="mono" for="q-size" style="font-size: 12px; color: #B8B2A6">Load size (best guess)</label>
+<select id="q-size" class="field" style="cursor: pointer"></select>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="mono" style="font-size: 12px; color: #B8B2A6">Photos</span>
+<label class="drop" for="q-photos">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="18" fill="none" stroke="#ECE8DF" stroke-width="1.5"></rect><circle cx="14" cy="15" r="5" fill="none" stroke="#ECE8DF" stroke-width="1.5"></circle><path d="M9 6 L11 3 H17 L19 6" fill="none" stroke="#ECE8DF" stroke-width="1.5"></path></svg>
+<span style="display: flex; flex-direction: column">
+<span style="font-weight: 600"><span id="photo-title">No photos yet</span></span>
+<span style="font-size: 14px; color: #B8B2A6"><span id="photo-hint">Tap to add. One wide shot of the pile is enough.</span></span>
+</span>
+</label>
+<input id="q-photos" class="vh" type="file" accept="image/*" multiple>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label class="mono" for="q-notes" style="font-size: 12px; color: #B8B2A6">Anything we should know? (optional)</label>
+<input id="q-notes" class="field" type="text" placeholder="Stairs, tight driveway, gate code">
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<button type="submit" id="submit" class="btn btn-accent" style="min-width: 220px">Send for a price</button>
+<div id="bar" hidden class="bar" style="width: 220px" role="progressbar" aria-label="Sending"></div>
+<span style="font-size: 13px; color: #B8B2A6">We only use your number to send the quote.</span>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding: 72px 0 32px">
+<div class="wrap">
+<div class="foot" style="border-top: 2px solid #171614; padding-top: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: #5C5850">Call or text</span><a href="tel:[PHONE]" style="text-decoration: none">[PHONE]</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: #5C5850">Email</span><a href="mailto:[EMAIL]" style="text-decoration: none">[EMAIL]</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: #5C5850">Area</span><span>[SERVICE AREA]</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: #5C5850">Hours</span><span>[HOURS]</span></div>
+</div>
+<div class="disp" style="font-size: clamp(64px, 14vw, 220px); line-height: 0.8; margin-top: 72px; font-variation-settings: 'wdth' 62">[COMPANY]</div>
+<div class="mono" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #5C5850; margin-top: 24px"><span>© 2026 [COMPANY]</span><a href="#top">Back to top</a></div>
+</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var SIZES=[
+    {id:'single',name:'Single item',note:'One couch, mattress or appliance',fits:'one couch, a mattress set, or a washer.',a:14,b:0},
+    {id:'quarter',name:'Quarter bed',note:'A few pieces or a dozen bags',fits:'a chair, a dresser and a few bags.',a:25,b:0},
+    {id:'half',name:'Half bed',note:'One room cleared out',fits:'a bed frame, a dresser and a stack of boxes.',a:50,b:0},
+    {id:'full',name:'Full bed',note:'Garage corner or small basement',fits:'a corner of a garage or a small basement.',a:100,b:0},
+    {id:'two',name:'Both trucks',note:'Whole garage or estate clean-out',fits:'a full garage or most of a house.',a:100,b:100}
+  ];
+  var PRICE='[$ PRICE]';
+  var state={size:'half'};
+  var $=function(id){return document.getElementById(id)};
+  var rows=$('rows'), trucks=$('trucks'), sel=$('q-size');
+
+  // Build rate-card rows + select options
+  SIZES.forEach(function(s,i){
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='row'; btn.dataset.id=s.id; btn.style.paddingLeft='16px';
+    btn.innerHTML='<span class="mono" style="font-size:13px">0'+(i+1)+'</span>'+
+      '<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:20px;font-weight:600">'+s.name+'</span>'+
+      '<span style="font-size:14px;opacity:.78">'+s.note+'</span></span>'+
+      '<span class="mono price" style="font-size:15px;font-weight:500">'+PRICE+'</span>';
+    btn.addEventListener('click',function(){setSize(s.id)});
+    rows.appendChild(btn);
+    var o=document.createElement('option'); o.value=s.id; o.textContent=s.name+' — '+PRICE; sel.appendChild(o);
+  });
+
+  // Build the two truck drawings
+  ['Truck 1','Truck 2'].forEach(function(label){
+    var d=document.createElement('div');
+    d.className='truck'; d.style.cssText='display:flex;flex-direction:column;gap:14px;transition:opacity .3s';
+    d.innerHTML='<div style="position:relative;height:176px">'+
+      '<svg viewBox="0 0 140 140" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:32%;height:140px;overflow:visible">'+
+      '<path d="M2 138 V86 L10 76 H44 L66 26 H138 V138" fill="none" stroke="#171614" stroke-width="2" vector-effect="non-scaling-stroke"/>'+
+      '<path d="M74 36 H128 V72 H56 Z" fill="none" stroke="#171614" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>'+
+      '<div style="position:absolute;left:32%;right:0;top:52px;height:88px;border:2px solid #171614;border-top:0;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 21px,#D6D0C4 21px 22px)">'+
+      '<div class="fill" style="position:absolute;left:0;right:0;bottom:0;height:0;background:var(--accent)"></div></div>'+
+      '<div class="mono pct" style="position:absolute;right:-2px;top:30px;font-size:11px;color:#5C5850"></div>'+
+      '<div style="position:absolute;left:0;right:0;top:138px;height:2px;background:#171614"></div>'+
+      '<div style="position:absolute;left:10%;top:128px;width:40px;height:40px;border-radius:50%;border:2px solid #171614;background:#ECE8DF"></div>'+
+      '<div style="position:absolute;right:12%;top:128px;width:40px;height:40px;border-radius:50%;border:2px solid #171614;background:#ECE8DF"></div></div>'+
+      '<div class="mono" style="font-size:12px;display:flex;justify-content:space-between;border-top:1px solid #C9C3B6;padding-top:10px"><span>'+label+'</span><span class="status" style="color:#5C5850"></span></div>';
+    trucks.appendChild(d);
+  });
+
+  function setSize(id){
+    state.size=id;
+    var s=SIZES.filter(function(x){return x.id===id})[0];
+    Array.prototype.forEach.call(rows.children,function(r){
+      var on=r.dataset.id===id;
+      r.setAttribute('aria-pressed',on);
+      r.style.background=on?'#171614':'transparent';
+      r.style.color=on?'#ECE8DF':'#171614';
+      r.querySelector('.price').style.color=on?'var(--accent)':'#171614';
+    });
+    [s.a,s.b].forEach(function(p,i){
+      var t=trucks.children[i];
+      t.querySelector('.fill').style.height=p+'%';
+      t.querySelector('.pct').textContent=p+'%';
+      t.querySelector('.status').textContent=p?'Loading':(i?'Not needed':'Free');
+      t.style.opacity=(i&&!p)?.45:1;
+    });
+    $('sel-name').textContent=s.name; $('sel-fits').textContent=s.fits; $('sel-price').textContent=PRICE;
+    sel.value=id;
+  }
+  sel.addEventListener('change',function(){setSize(sel.value)});
+  setSize(state.size);
+
+  // Quote form
+  var form=$('qform'), phone=$('q-phone'), err=$('q-phone-err'), submit=$('submit'), bar=$('bar'), photos=$('q-photos');
+  function setError(on){err.hidden=!on; phone.setAttribute('aria-invalid',on);}
+  phone.addEventListener('input',function(){setError(false)});
+  photos.addEventListener('change',function(){
+    var n=photos.files.length;
+    $('photo-title').textContent=n?n+(n===1?' photo attached':' photos attached'):'No photos yet';
+    $('photo-hint').textContent=n?'Tap to swap them out.':'Tap to add. One wide shot of the pile is enough.';
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(submit.disabled) return;
+    if(phone.value.replace(/\D/g,'').length<10){setError(true); phone.focus(); return;}
+    submit.disabled=true; submit.textContent='Sending…'; bar.hidden=false;
+    // TODO: replace with a real request (form service, email API, etc.)
+    setTimeout(function(){
+      $('sent-phone').textContent=phone.value;
+      $('sent-size').textContent=SIZES.filter(function(x){return x.id===state.size})[0].name.toLowerCase();
+      form.hidden=true; $('sent').hidden=false;
+    },1400);
+  });
+  $('reset').addEventListener('click',function(){
+    form.reset(); photos.dispatchEvent(new Event('change'));
+    submit.disabled=false; submit.textContent='Send for a price'; bar.hidden=true;
+    setError(false); setSize(state.size); $('sent').hidden=true; form.hidden=false;
+  });
+})();
+</script>
+</body>
+</html>
