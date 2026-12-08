@@ -71,7 +71,15 @@
 .bar::after{content:'';position:absolute;left:-40%;top:0;bottom:0;width:40%;background:var(--blue);animation:slide 1s linear infinite}
 @keyframes slide{to{left:100%}}
 
-@media (max-width:980px){.hero,.chart,.quote{grid-template-columns:1fr}.hero-copy{padding-bottom:0}.hero-pic{max-width:460px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start}
+.about .lede{color:var(--ink);margin-top:18px}
+.crew{display:flex;flex-direction:column;gap:18px;align-items:flex-start;padding-top:8px}
+.crew .tag{font-size:clamp(26px,3vw,34px);background:#fff;border-color:var(--ink);padding:6px 18px 8px}
+.crew .tag:nth-child(2){transform:rotate(1.5deg);margin-left:28px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:56px;padding-top:32px;border-top:2px solid var(--kraft)}
+.why h3{font-size:21px;margin-bottom:6px}
+.why p{color:var(--muted)}
+@media (max-width:980px){.hero,.chart,.quote,.about{grid-template-columns:1fr}.why{grid-template-columns:1fr;gap:20px}.hero-copy{padding-bottom:0}.hero-pic{max-width:460px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.svc,.steps,.pair{grid-template-columns:1fr}.trucks{gap:16px}.yard{padding:22px 18px}.card{padding:24px 18px}.hero{padding-top:40px}.readout .p{font-size:28px}}
 </style>
 </head>
@@ -82,6 +90,7 @@
 <nav class="nav" aria-label="Main">
 <a class="hide-sm" href="#sizes">Pricing</a>
 <a href="services.html">Services</a>
+<a class="hide-sm" href="#about">About</a>
 <a class="btn btn-blue" href="#quote">Get a price</a>
 </nav>
 </header>
@@ -181,6 +190,27 @@
 <li data-m="9,10,11"><span class="tag now">Booking now</span><div class="when">Fall</div><h3>Fall cleanup</h3><p>Leaves raked, outdoor furniture and grills put away for winter.</p></li>
 </ol>
 <div class="soon"><span class="tag" style="font-size:17px">Coming soon</span><span><b>Power washing</b> <span style="color:var(--muted)">for decks, patios and driveways.</span></span></div>
+</div>
+</section>
+
+<section class="band" id="about" style="background:var(--kraft-l)">
+<div class="wrap">
+<div class="about">
+<div>
+<h2 class="sec-h">About us</h2>
+<p class="lede">We're Matteo Casamassima and Paul Cappiali, students at Greenwich High School. We started Haul &amp; Help in fall 2026 to give Greenwich residents affordable cleanouts and help around the house. On bigger jobs, a few more friends join the crew.</p>
+</div>
+<div class="crew" aria-label="The crew">
+<span class="tag">Matteo Casamassima</span>
+<span class="tag">Paul Cappiali</span>
+<span style="color:var(--muted);font-size:16px;margin-left:6px">+ extra hands on bigger jobs</span>
+</div>
+</div>
+<div class="why">
+<div><h3>We do more than haul</h3><p>Organizing, furniture assembly, move-out help and seasonal work, not just pickups.</p></div>
+<div><h3>We donate and sell</h3><p>Usable things go to charity and things worth money get sold, so less ends up at the dump.</p></div>
+<div><h3>We cost less</h3><p>Send us any other company's quote and we'll beat it.</p></div>
+</div>
 </div>
 </section>
 
