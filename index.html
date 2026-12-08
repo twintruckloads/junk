@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Haul &amp; Help — Hauling, cleanouts and home help</title>
-<meta name="claude:search" content="Landing page for Haul &amp; Help, a local hauling, cleanout and home help service. Visitors pick a truck-load size to see a flat price, read what the crew takes, browse services and seasonal work, and send photos for a quote. Blue quilted moving-blanket look with cardboard boxes labeled in marker.">
+<meta name="claude:search" content="Landing page for Haul &amp; Help, a local hauling, cleanout and home help service. Visitors pick a load size, learn that every job gets a custom quote that beats other companies' quotes, read what the crew takes, browse services and seasonal work, and send photos for a quote. Blue quilted moving-blanket look with cardboard boxes labeled in marker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800;900&amp;display=swap">
@@ -18,14 +18,12 @@
 
 .chart{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;margin-top:40px;align-items:start}
 .rows{display:flex;flex-direction:column;gap:8px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left;padding:14px 18px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center;width:100%;text-align:left;padding:14px 18px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
 .row:hover{border-color:var(--blue)}
 .row b{display:block;font-size:18px}
 .row small{display:block;font-size:14px;color:var(--muted)}
-.row .price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .row[aria-pressed=true] small{color:#D5DCF3}
-.row[aria-pressed=true] .price{color:var(--sun)}
 .yard{background:var(--blue-l);border-radius:16px;padding:32px 32px 28px;display:flex;flex-direction:column;gap:28px}
 .trucks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .truck .body{position:relative;height:150px;transform-origin:50% 100%}
@@ -91,7 +89,7 @@
 <header class="wrap top">
 <a class="logo" href="#top" id="top">Haul &amp; Help <small class="hide-sm">Hauling + home help, [SERVICE AREA]</small></a>
 <nav class="nav" aria-label="Main">
-<a class="hide-sm" href="#sizes">Prices</a>
+<a class="hide-sm" href="#sizes">Pricing</a>
 <a class="hide-sm" href="#take">What we take</a>
 <a href="services.html">Services</a>
 <a class="btn btn-blue" href="#quote">Get a price</a>
@@ -102,7 +100,7 @@
 <div class="wrap hero">
 <div class="hero-copy">
 <h1>Point at it. We'll handle the rest.</h1>
-<p class="lede">Hauling, cleanouts and help around the house in [SERVICE AREA]. Two pickups, flat prices, and we sweep up before we leave.</p>
+<p class="lede">Hauling, cleanouts and help around the house in [SERVICE AREA]. Two pickups, custom quotes that beat the other guys, and we sweep up before we leave.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap">
 <a class="btn btn-sun" href="#quote">Get a price</a>
 <a class="btn btn-ghost" href="sms:+12032497940">Text a photo to (203) 249-7940</a>
@@ -136,15 +134,16 @@
 
 <section class="band" id="sizes">
 <div class="wrap">
-<h2 class="sec-h">Smaller trucks, smaller prices.</h2>
-<p class="lede" style="margin-top:14px">We haul in pickups, not giant box trucks, so you only pay for the space your stuff takes up in a pickup bed. Labor, hauling and dump fees are included. Pick a load to see the price.</p>
-<div class="chart">
+<h2 class="sec-h">Got a quote? We'll beat it.</h2>
+<p class="lede" style="margin-top:14px">Every job gets its own price, based on your photos. Already have a quote from another junk removal company? Send it with your photos and we'll do the same job for less. Labor, hauling and dump fees are always included.</p>
+<p style="margin-top:28px;font-weight:600">Not sure how big your pile is? Pick the closest size.</p>
+<div class="chart" style="margin-top:16px">
 <div class="rows" id="rows" role="group" aria-label="Load size"></div>
 <div class="yard">
 <div class="trucks" id="trucks" aria-hidden="true"></div>
 <div class="readout" aria-live="polite">
 <div><h3 id="sel-name"></h3><p style="color:var(--muted);margin-top:4px">Fits about <span id="sel-fits"></span></p></div>
-<div class="p" id="sel-price"></div>
+<span class="tag" style="font-size:22px">Custom quote</span>
 </div>
 </div>
 </div>
@@ -156,7 +155,7 @@
 <h2 class="sec-h">How it works</h2>
 <ol class="steps">
 <li><span class="num">1</span><h3>Send photos</h3><p>Text or upload a few pictures of what's going. No walkthrough needed.</p></li>
-<li><span class="num">2</span><h3>Get a flat price</h3><p>We size the load and text you a number. [RESPONSE TIME].</p></li>
+<li><span class="num">2</span><h3>Get your price</h3><p>We text you a custom price, lower than any quote you already have. [RESPONSE TIME].</p></li>
 <li><span class="num">3</span><h3>We carry it out</h3><p>Basement, attic or backyard, wherever it sits. You don't lift anything.</p></li>
 <li><span class="num">4</span><h3>Swept clean</h3><p>We sweep the spot before we leave. You pay when the space is empty.</p></li>
 </ol>
@@ -211,7 +210,7 @@
 <div class="wrap quote">
 <div>
 <h2 class="sec-h">Send the pile. Get a number.</h2>
-<p class="lede">A few photos and a phone number is all we need. We'll text back a flat price. [RESPONSE TIME].</p>
+<p class="lede">A few photos and a phone number is all we need. We'll text back a custom price. Have a quote from someone else? Add it and we'll beat it.</p>
 <p style="margin-top:28px;font-size:18px">Rather call? <a href="tel:+12032497940" style="font-weight:700">(203) 249-7940</a></p>
 </div>
 <div class="card">
@@ -236,6 +235,7 @@
 </label>
 <input id="q-photos" class="vh" type="file" accept="image/*" multiple>
 </div>
+<div class="fld"><label for="q-other">Quote from another company (optional)</label><input id="q-other" class="field" type="text" placeholder="Company and price, e.g. $350"></div>
 <div class="fld"><label for="q-notes">Anything we should know? (optional)</label><input id="q-notes" class="field" type="text" placeholder="Stairs, tight driveway, gate code"></div>
 <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
 <button type="submit" id="submit" class="btn btn-sun" style="min-width:220px">Send for a price</button>
@@ -263,13 +263,12 @@
 <script>
 {
 const SIZES=[
-  {id:'single',name:'Single item',note:'One couch, mattress or appliance',fits:'one couch, a mattress set, or a washer.',a:14,b:0,price:59},
-  {id:'quarter',name:'Quarter bed',note:'A few pieces or a dozen bags',fits:'a chair, a dresser and a few bags.',a:25,b:0,price:89},
-  {id:'half',name:'Half bed',note:'One room cleared out',fits:'a bed frame, a dresser and a stack of boxes.',a:50,b:0,price:139},
-  {id:'full',name:'Full bed',note:'Garage corner or small basement',fits:'a corner of a garage or a small basement.',a:100,b:0,price:219},
-  {id:'two',name:'Both trucks',note:'Whole garage or estate cleanout',fits:'a full garage or most of a house.',a:100,b:100,price:399}
+  {id:'single',name:'Single item',note:'One couch, mattress or appliance',fits:'one couch, a mattress set, or a washer.',a:14,b:0},
+  {id:'quarter',name:'Quarter bed',note:'A few pieces or a dozen bags',fits:'a chair, a dresser and a few bags.',a:25,b:0},
+  {id:'half',name:'Half bed',note:'One room cleared out',fits:'a bed frame, a dresser and a stack of boxes.',a:50,b:0},
+  {id:'full',name:'Full bed',note:'Garage corner or small basement',fits:'a corner of a garage or a small basement.',a:100,b:0},
+  {id:'two',name:'Both trucks',note:'Whole garage or estate cleanout',fits:'a full garage or most of a house.',a:100,b:100}
 ];
-const fmt=n=>'$'+n;
 const state={size:'half'};
 const $=id=>document.getElementById(id);
 const rows=$('rows'),trucks=$('trucks'),sel=$('q-size');
@@ -277,11 +276,11 @@ const rows=$('rows'),trucks=$('trucks'),sel=$('q-size');
 SIZES.forEach(s=>{
   const b=document.createElement('button');
   b.type='button';b.className='row';b.dataset.id=s.id;
-  b.innerHTML='<span><b></b><small></small></span><span class="price"></span>';
-  b.querySelector('b').textContent=s.name;b.querySelector('small').textContent=s.note;b.querySelector('.price').textContent=fmt(s.price);
+  b.innerHTML='<span><b></b><small></small></span>';
+  b.querySelector('b').textContent=s.name;b.querySelector('small').textContent=s.note;
   b.addEventListener('click',()=>setSize(s.id));
   rows.appendChild(b);
-  const o=document.createElement('option');o.value=s.id;o.textContent=s.name+' ('+fmt(s.price)+')';sel.appendChild(o);
+  const o=document.createElement('option');o.value=s.id;o.textContent=s.name;sel.appendChild(o);
 });
 
 ['Truck 1','Truck 2'].forEach(label=>{
@@ -304,7 +303,7 @@ function setSize(id){
     t.querySelector('.status').textContent=p?p+'% full':(i?'Not needed':'Empty');
     t.style.opacity=(i&&!p)?.4:1;
   });
-  $('sel-name').textContent=s.name;$('sel-fits').textContent=s.fits;$('sel-price').textContent=fmt(s.price);
+  $('sel-name').textContent=s.name;$('sel-fits').textContent=s.fits;
   sel.value=id;first=false;
 }
 sel.addEventListener('change',()=>setSize(sel.value));
