@@ -50,6 +50,15 @@ select.field option{color:#171614}
 .h-line{display:block}.h-line>span{display:inline-block}
 .take li{transition:transform .25s cubic-bezier(.2,.7,.2,1),color .2s}
 .take li:hover{transform:translateX(6px);color:#171614}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #171614}
+.svc li{padding:28px 28px 32px 0;border-bottom:1px solid #C9C3B6}
+.svc li:nth-child(3n+2),.svc li:nth-child(3n+3){padding-left:28px;border-left:1px solid #C9C3B6}
+.seasons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#171614;border:2px solid #171614}
+.seasons li{background:#ECE8DF;padding:24px 20px 28px;position:relative}
+.seasons li.now{background:#171614;color:#ECE8DF}
+.seasons li.now p{color:#B8B2A6 !important}
+.nowtag{display:none;position:absolute;top:14px;right:14px;background:#E4572E;color:#171614;font-size:11px;padding:3px 8px;font-weight:600}
+.seasons li.now .nowtag{display:inline-block}
 @media (prefers-reduced-motion:no-preference){
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js [data-reveal].in{opacity:1;transform:none}
@@ -84,8 +93,8 @@ select.field option{color:#171614}
 .btn-ink:hover::after,.btn-accent:hover::after{transform:translateX(100%)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
-@media (max-width:980px){.hero-top,.chart,.quote{grid-template-columns:1fr}.chart-left{border-right:0;border-bottom:1px solid #171614}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.take{grid-template-columns:1fr;gap:32px}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-sm{display:none !important}}
-@media (max-width:600px){.wrap{padding:0 20px}.steps,.pair,.trucks{grid-template-columns:1fr}.trucks{gap:24px}}
+@media (max-width:980px){.hero-top,.chart,.quote{grid-template-columns:1fr}.chart-left{border-right:0;border-bottom:1px solid #171614}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.take{grid-template-columns:1fr;gap:32px}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc li:nth-child(n){padding:24px 24px 28px 0;border-left:0}.svc li:nth-child(2n){padding-left:24px;border-left:1px solid #C9C3B6}.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-sm{display:none !important}}
+@media (max-width:600px){.wrap{padding:0 20px}.steps,.pair,.trucks{grid-template-columns:1fr}.trucks{gap:24px}.svc,.seasons{grid-template-columns:1fr}.svc li:nth-child(n){padding:22px 0;border-left:0}}
 </style>
 </head>
 <body>
@@ -102,6 +111,7 @@ select.field option{color:#171614}
 <a class="navlink hide-sm" href="#sizes">Load sizes</a>
 <a class="navlink hide-sm" href="#how">How it works</a>
 <a class="navlink hide-sm" href="#take">What we take</a>
+<a class="navlink hide-sm" href="#services">Services</a>
 <a class="btn btn-ink" href="#quote">Get a price</a>
 </div>
 </nav>
@@ -223,11 +233,45 @@ select.field option{color:#171614}
 </div>
 </section>
 
+<!-- SERVICES -->
+<section id="services" style="padding: 0 0 112px">
+<div class="wrap">
+<div data-reveal style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px">
+<h2 class="disp" style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 0.9">More than<br>a pickup.</h2>
+<span class="mono" style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase">04 / Services</span>
+</div>
+<ul class="svc" style="list-style: none; margin: 0 0 72px; padding: 0">
+<li data-reveal style="--d: 0.00s"><div class="mono" style="font-size: 13px; color: #5C5850">01</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 600">Cleanouts + organizing</h3><p style="margin: 0; color: #5C5850; max-width: 340px">Garages, basements and attics. We haul the junk, then sort what stays, sweep, and set up shelving so the space actually works.</p></li>
+<li data-reveal style="--d: 0.08s"><div class="mono" style="font-size: 13px; color: #5C5850">02</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 600">Move-out + downsizing</h3><p style="margin: 0; color: #5C5850; max-width: 340px">Packing, clearing out a kid's room after college, or helping someone move into a smaller place without the stress.</p></li>
+<li data-reveal style="--d: 0.16s"><div class="mono" style="font-size: 13px; color: #5C5850">03</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 600">Furniture assembly</h3><p style="margin: 0; color: #5C5850; max-width: 340px">We take old pieces apart so they fit out the door, and put the new ones together once they arrive.</p></li>
+<li data-reveal style="--d: 0.00s"><div class="mono" style="font-size: 13px; color: #5C5850">04</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 600">Donation runs</h3><p style="margin: 0; color: #5C5850; max-width: 340px">Usable things go to Goodwill, Habitat ReStore or local charities instead of the dump. Tell us what you'd like donated.</p></li>
+<li data-reveal style="--d: 0.08s"><div class="mono" style="font-size: 13px; color: #5C5850">05</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 600">E-waste drop-off</h3><p style="margin: 0; color: #5C5850; max-width: 340px">Old TVs, computers, printers and cords, taken to proper electronics recycling.</p></li>
+<li data-reveal style="--d: 0.16s"><div class="mono" style="font-size: 13px; color: #5C5850">06</div><h3 style="margin: 10px 0 8px; font-size: 22px; font-weight: 600">We sell it for you</h3><p style="margin: 0; color: #5C5850; max-width: 340px">Nicer furniture, sports gear or collectibles? We list it on Facebook Marketplace or eBay and you get the sale minus our cut.</p></li>
+</ul>
+<div data-reveal style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px">
+<h3 style="margin: 0; font-size: 28px; font-weight: 600">Seasonal work</h3>
+<span style="font-size: 15px; color: #5C5850">Book ahead. Spots fill up fast around the holidays and after storms.</span>
+</div>
+<ol class="seasons" data-reveal style="list-style: none; margin: 0; padding: 0">
+<li data-m="12"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">December</div><h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Holiday decorations</h3><p style="margin: 0; font-size: 15px; color: #5C5850">Lights and decorations up, then the boxes and packaging hauled away after.</p></li>
+<li data-m="1"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">January</div><h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Christmas tree pickup</h3><p style="margin: 0; font-size: 15px; color: #5C5850">We pick up your tree from the curb or the living room.</p></li>
+<li data-m="12,1,2"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">Winter</div><h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Shoveling</h3><p style="margin: 0; font-size: 15px; color: #5C5850">Walkways and front steps cleared after a storm.</p></li>
+<li data-m="3,4,5"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">Spring</div><h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Spring cleanup</h3><p style="margin: 0; font-size: 15px; color: #5C5850">Spring cleaning, patio furniture out of storage, and yard debris and brush cleared.</p></li>
+<li data-m="9,10,11"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">Fall</div><h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Fall cleanup</h3><p style="margin: 0; font-size: 15px; color: #5C5850">Leaf cleanup, plus outdoor furniture and grills put away for winter.</p></li>
+</ol>
+<div data-reveal style="margin-top: 32px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; border-top: 1px dashed #6E6A62; padding-top: 20px">
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; background: #171614; color: #ECE8DF; padding: 3px 8px">Coming soon</span>
+<span style="font-size: 17px"><strong style="font-weight: 600">Power washing</strong> <span style="color: #5C5850">for decks, patios and driveways.</span></span>
+</div>
+</div>
+</section>
+<script>{const m=new Date().getMonth()+1;for(const li of document.querySelectorAll('.seasons li'))if(li.dataset.m.split(',').map(Number).includes(m))li.classList.add('now')}</script>
+
 <!-- QUOTE -->
 <section id="quote" style="background: #171614; color: #ECE8DF; padding: 96px 0 104px">
 <div class="wrap quote">
 <div data-reveal style="display: flex; flex-direction: column; gap: 28px">
-<span class="mono" style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #B8B2A6">04 / Get a price</span>
+<span class="mono" style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #B8B2A6">05 / Get a price</span>
 <h2 class="disp" style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 0.9">Send the pile.<br>Get a number.</h2>
 <p style="margin: 0; font-size: 17px; color: #B8B2A6; max-width: 380px">Photos make the price exact. No photos? We'll give a range and confirm on site.</p>
 <div style="border-top: 1px solid #34322E; padding-top: 20px; display: flex; flex-direction: column; gap: 6px">
