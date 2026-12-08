@@ -1,0 +1,85 @@
+/* Haul & Help — shared styles
+   VOICE   friendly local crew; plain words, no hype
+   IDEA    moving day: quilted blue blankets, kraft boxes, Sharpie labels, packing tape
+   COLOUR  blanket blue leads; kraft supports; strap yellow only for the main action
+   TYPE    Schibsted Grotesk for everything; Permanent Marker only where something is written on a box
+   LAYOUT  blue quilted hero with a stacked-box picture, white working sections, kraft footer */
+
+:root{
+  --blue:#2741A6;--blue-d:#1C2F7A;--blue-l:#E8ECF8;
+  --ink:#1A1F33;--muted:#59607A;--line:#DCDFE8;
+  --kraft:#C68F55;--kraft-d:#9E6A36;--kraft-l:#F1E2CC;
+  --sun:#FFC83D;--sun-d:#F2B400;--white:#fff;--err:#B42A23;
+  --marker:'Permanent Marker',cursive;
+  --quilt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M0 28 28 0 56 28 28 56Z' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.2' stroke-dasharray='3 4'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none !important}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,20px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.sec-h{font-size:clamp(34px,4.6vw,56px);line-height:1.02}
+.lede{font-size:19px;color:var(--muted);max-width:56ch}
+.marker{font-family:var(--marker);font-weight:400;letter-spacing:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--sun-d);outline-offset:3px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;font:600 16px/1 'Schibsted Grotesk',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .1s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-sun{background:var(--sun);color:var(--ink)}.btn-sun:hover{background:var(--sun-d)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-d)}
+.btn-ghost{border-color:currentColor;background:transparent}.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-ghost.dark:hover{background:var(--blue-l)}
+.btn[disabled]{opacity:.6;cursor:progress}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo small{font-weight:500;font-size:14px;color:var(--muted);letter-spacing:0}
+.nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.nav a:not(.btn){text-decoration:none;font-size:15px;font-weight:500;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:not(.btn):hover,.nav a[aria-current]{border-bottom-color:var(--blue)}
+
+/* quilted blue field */
+.quilt{background:var(--quilt) 0 0/56px 56px,var(--blue);color:#fff;position:relative}
+.quilt::after{content:'';position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--blue-d)}
+
+/* hero box stack: the one orchestrated motion */
+.stack{width:100%;height:auto;display:block;overflow:visible}
+.stack .bx{animation:drop .7s cubic-bezier(.3,1.35,.55,1) both}
+.stack .bx:nth-of-type(2){animation-delay:.18s}
+.stack .bx:nth-of-type(3){animation-delay:.42s}
+@keyframes drop{from{transform:translateY(-140px);opacity:0}}
+
+/* tags written on kraft */
+.tag{display:inline-block;background:var(--kraft-l);border:2px solid var(--kraft);border-radius:6px;padding:2px 12px 3px;font-family:var(--marker);font-size:20px;line-height:1.3;transform:rotate(-2deg)}
+.tag.now{background:var(--sun);border-color:var(--ink);font-size:15px;padding:1px 9px}
+
+/* seasonal tabs */
+.seasons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.seasons>li{border:2px solid var(--line);border-radius:12px;padding:20px 18px 22px;position:relative;background:#fff}
+.seasons>li .when{font-weight:700;color:var(--blue);font-size:15px}
+.seasons>li h3{font-size:19px;margin:6px 0 8px;letter-spacing:-.01em}
+.seasons>li p,.seasons>li ul{font-size:15px;color:var(--muted);margin:0;padding:0;list-style:none}
+.seasons>li .tag{display:none;position:absolute;top:-14px;right:12px}
+.seasons>li.now{background:var(--blue);border-color:var(--blue);color:#fff}
+.seasons>li.now .when{color:var(--sun)}
+.seasons>li.now p,.seasons>li.now ul{color:#D5DCF3}
+.seasons>li.now .tag{display:inline-block}
+.soon{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:24px;padding:16px 20px;border:2px dashed var(--kraft);border-radius:12px;background:var(--kraft-l)}
+
+/* footer */
+.foot{background:var(--kraft-l);border-top:12px solid var(--kraft)}
+.foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.foot-grid span{display:block;font-size:14px;color:var(--kraft-d);font-weight:600}
+.foot-grid a,.foot-grid b{font-weight:600;text-decoration:none;font-size:18px}
+.bigname{font-family:var(--marker);font-size:clamp(56px,12vw,168px);line-height:1;margin:56px 0 8px;color:var(--ink);transform:rotate(-2deg);transform-origin:left}
+
+@media (max-width:980px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-sm{display:none !important}}
+@media (max-width:600px){.seasons{grid-template-columns:1fr}.nav{gap:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
