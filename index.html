@@ -136,8 +136,8 @@
 
 <section class="band" id="sizes">
 <div class="wrap">
-<h2 class="sec-h">Pick a load, see the price.</h2>
-<p class="lede" style="margin-top:14px">You pay for the space your stuff takes up in the truck bed. Labor, hauling and dump fees are included.</p>
+<h2 class="sec-h">Smaller trucks, smaller prices.</h2>
+<p class="lede" style="margin-top:14px">We haul in pickups, not giant box trucks, so you only pay for the space your stuff takes up in a pickup bed. Labor, hauling and dump fees are included. Pick a load to see the price.</p>
 <div class="chart">
 <div class="rows" id="rows" role="group" aria-label="Load size"></div>
 <div class="yard">
@@ -263,13 +263,13 @@
 <script>
 {
 const SIZES=[
-  {id:'single',name:'Single item',note:'One couch, mattress or appliance',fits:'one couch, a mattress set, or a washer.',a:14,b:0},
-  {id:'quarter',name:'Quarter bed',note:'A few pieces or a dozen bags',fits:'a chair, a dresser and a few bags.',a:25,b:0},
-  {id:'half',name:'Half bed',note:'One room cleared out',fits:'a bed frame, a dresser and a stack of boxes.',a:50,b:0},
-  {id:'full',name:'Full bed',note:'Garage corner or small basement',fits:'a corner of a garage or a small basement.',a:100,b:0},
-  {id:'two',name:'Both trucks',note:'Whole garage or estate cleanout',fits:'a full garage or most of a house.',a:100,b:100}
+  {id:'single',name:'Single item',note:'One couch, mattress or appliance',fits:'one couch, a mattress set, or a washer.',a:14,b:0,price:59},
+  {id:'quarter',name:'Quarter bed',note:'A few pieces or a dozen bags',fits:'a chair, a dresser and a few bags.',a:25,b:0,price:89},
+  {id:'half',name:'Half bed',note:'One room cleared out',fits:'a bed frame, a dresser and a stack of boxes.',a:50,b:0,price:139},
+  {id:'full',name:'Full bed',note:'Garage corner or small basement',fits:'a corner of a garage or a small basement.',a:100,b:0,price:219},
+  {id:'two',name:'Both trucks',note:'Whole garage or estate cleanout',fits:'a full garage or most of a house.',a:100,b:100,price:399}
 ];
-const PRICE='[$ PRICE]';
+const fmt=n=>'$'+n;
 const state={size:'half'};
 const $=id=>document.getElementById(id);
 const rows=$('rows'),trucks=$('trucks'),sel=$('q-size');
@@ -278,10 +278,10 @@ SIZES.forEach(s=>{
   const b=document.createElement('button');
   b.type='button';b.className='row';b.dataset.id=s.id;
   b.innerHTML='<span><b></b><small></small></span><span class="price"></span>';
-  b.querySelector('b').textContent=s.name;b.querySelector('small').textContent=s.note;b.querySelector('.price').textContent=PRICE;
+  b.querySelector('b').textContent=s.name;b.querySelector('small').textContent=s.note;b.querySelector('.price').textContent=fmt(s.price);
   b.addEventListener('click',()=>setSize(s.id));
   rows.appendChild(b);
-  const o=document.createElement('option');o.value=s.id;o.textContent=s.name+' ('+PRICE+')';sel.appendChild(o);
+  const o=document.createElement('option');o.value=s.id;o.textContent=s.name+' ('+fmt(s.price)+')';sel.appendChild(o);
 });
 
 ['Truck 1','Truck 2'].forEach(label=>{
@@ -304,7 +304,7 @@ function setSize(id){
     t.querySelector('.status').textContent=p?p+'% full':(i?'Not needed':'Empty');
     t.style.opacity=(i&&!p)?.4:1;
   });
-  $('sel-name').textContent=s.name;$('sel-fits').textContent=s.fits;$('sel-price').textContent=PRICE;
+  $('sel-name').textContent=s.name;$('sel-fits').textContent=s.fits;$('sel-price').textContent=fmt(s.price);
   sel.value=id;first=false;
 }
 sel.addEventListener('change',()=>setSize(sel.value));
