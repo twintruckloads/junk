@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services — Haul &amp; Help</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+:root{--accent:#E4572E}
+body{margin:0;background:#ECE8DF}
+[hidden]{display:none !important}
+a{color:#171614}a:hover{color:#5C5850}
+*{box-sizing:border-box}
+.disp{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 66;font-weight:800;text-transform:uppercase;letter-spacing:-0.01em}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.navlink{text-decoration:none;font-size:14px;padding:12px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.navlink:hover{border-bottom-color:#171614;color:#171614}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:2px;font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #171614;cursor:pointer;transition:transform .15s ease, background .2s}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:#171614;color:#ECE8DF}.btn-ink:hover{background:#34322E;color:#ECE8DF}
+.btn-line{background:transparent;color:#171614}.btn-line:hover{background:#E2DDD2;color:#171614}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.chart{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.chart-left{border-right:1px solid #171614}
+.row{width:100%;border:0;border-bottom:1px solid #C9C3B6;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 24px 20px 0;text-align:left;cursor:pointer;font:inherit;transition:background .2s,color .2s}
+.row[aria-pressed=false]:hover{background:#E2DDD2 !important}
+.fill{transition:height .5s cubic-bezier(.2,.7,.2,1)}
+.trucks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.take{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}
+.quote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.field{width:100%;background:transparent;border:0;border-bottom:1px solid #6E6A62;color:#ECE8DF;font-family:'Archivo',sans-serif;font-size:18px;padding:10px 0 12px;border-radius:0;outline:none;transition:border-color .2s}
+.field:focus{border-bottom-color:#E4572E}
+.field[aria-invalid=true]{border-bottom-color:#FF9B7A}
+select.field option{color:#171614}
+.drop{display:flex;align-items:center;gap:16px;border:1px dashed #6E6A62;padding:18px 20px;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover{border-color:#ECE8DF;background:#201F1C}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn-accent{background:#E4572E;border-color:#E4572E;color:#171614}.btn-accent:hover{background:#F06A42;color:#171614}
+.btn-accent[disabled]{background:#6E6A62;border-color:#6E6A62;cursor:progress}
+.bar{height:2px;background:#34322E;overflow:hidden;position:relative}
+.bar::after{content:'';position:absolute;left:-40%;top:0;bottom:0;width:40%;background:#E4572E;animation:slide 1s linear infinite}
+@keyframes slide{to{left:100%}}
+:focus-visible{outline:2px solid #E4572E;outline-offset:3px}
+.h-line{display:block}.h-line>span{display:inline-block}
+.take li{transition:transform .25s cubic-bezier(.2,.7,.2,1),color .2s}
+.take li:hover{transform:translateX(6px);color:#171614}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #171614}
+.svc li{padding:28px 28px 32px 0;border-bottom:1px solid #C9C3B6}
+.svc li:nth-child(3n+2),.svc li:nth-child(3n+3){padding-left:28px;border-left:1px solid #C9C3B6}
+.seasons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#171614;border:2px solid #171614}
+.seasons>li{background:#ECE8DF;padding:24px 20px 28px;position:relative}
+.seasons>li.now{background:#171614;color:#ECE8DF}
+.seasons>li.now p,.seasons>li.now ul{color:#B8B2A6 !important}
+.nowtag{display:none;position:absolute;top:14px;right:14px;background:#E4572E;color:#171614;font-size:11px;padding:3px 8px;font-weight:600}
+.seasons>li.now .nowtag{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+.h-line>span{animation:rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(55%) skewY(5deg)}}
+.js .steps{border-top-color:transparent !important;position:relative}
+.js .steps::before{content:'';position:absolute;left:0;right:0;top:-2px;height:2px;background:#171614;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.6,0,.2,1)}
+.js .steps.in::before{transform:none}
+.js .steps li{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d) + .25s)}
+.js .steps li>span:first-child{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1);transition-delay:var(--d)}
+.js .steps.in li{opacity:1;transform:none}
+.js .steps.in li>span:first-child{transform:none}
+.js .steps.in li:last-child>span:first-child{animation:ping 2.4s 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(228,87,46,.6)}70%,100%{box-shadow:0 0 0 14px rgba(228,87,46,0)}}
+.truck .body{transform-origin:50% 100%}
+.truck.bump .body{animation:bump .55s cubic-bezier(.3,.7,.3,1)}
+@keyframes bump{30%{transform:translateY(5px) scaleY(.98)}65%{transform:translateY(-3px)}}
+.truck.bump .wheel{animation:spin .55s ease-out}
+@keyframes spin{to{transform:rotate(180deg)}}
+.swap{animation:swap .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+#sent.show [role=status]>*{animation:swap .6s cubic-bezier(.2,.7,.2,1) both}
+#sent.show [role=status]>*:nth-child(2){animation-delay:.15s}
+#sent.show [role=status]>*:nth-child(3){animation-delay:.25s}
+#sent.show [role=status]>*:nth-child(4){animation-delay:.35s}
+#sent.show rect{stroke-dasharray:184;animation:draw .6s ease-out both}
+#sent.show path{stroke-dasharray:32;animation:draw .4s .45s ease-out both}
+@keyframes draw{from{stroke-dashoffset:var(--len,184)}to{stroke-dashoffset:0}}
+#sent.show path{--len:32}
+.btn-ink,.btn-accent{position:relative;overflow:hidden}
+.btn-ink::after,.btn-accent::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s}
+.btn-ink:hover::after,.btn-accent:hover::after{transform:translateX(100%)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+@media (max-width:980px){.hero-top,.chart,.quote{grid-template-columns:1fr}.chart-left{border-right:0;border-bottom:1px solid #171614}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.take{grid-template-columns:1fr;gap:32px}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc li:nth-child(n){padding:24px 24px 28px 0;border-left:0}.svc li:nth-child(2n){padding-left:24px;border-left:1px solid #C9C3B6}.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-sm{display:none !important}}
+@media (max-width:600px){.wrap{padding:0 20px}.steps,.pair,.trucks{grid-template-columns:1fr}.trucks{gap:24px}.svc,.seasons{grid-template-columns:1fr}.svc li:nth-child(n){padding:22px 0;border-left:0}}
+</style>
+<style>
+.svcrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;padding:44px 0 48px;border-top:1px solid #171614}
+.inc{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+.inc li{break-inside:avoid;border-bottom:1px solid #C9C3B6;padding:11px 0;font-size:17px}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump a{border:1px solid #171614;padding:8px 14px;text-decoration:none;font-size:14px;border-radius:2px;transition:background .2s}
+.jump a:hover{background:#E2DDD2}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:980px){.svcrow{grid-template-columns:1fr;gap:24px}}
+@media (max-width:600px){.inc{columns:1}}
+</style>
+</head>
+<body>
+<div id="top" style="width: 100%; background: #ECE8DF; color: #171614; font-family: 'Archivo', sans-serif; font-size: 16px; line-height: 1.5">
+
+<!-- NAV -->
+<header style="border-bottom: 1px solid #171614">
+<nav aria-label="Main" class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; flex-wrap: wrap">
+<div style="display: flex; align-items: baseline; gap: 16px">
+<a href="index.html" style="text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; font-variation-settings: 'wdth' 100">Haul &amp; Help</a>
+<span class="mono hide-sm" style="font-size: 12px; color: #5C5850">Hauling + home help / [SERVICE AREA]</span>
+</div>
+<div style="display: flex; align-items: center; gap: 32px">
+<a class="navlink hide-sm" href="index.html#sizes">Load sizes</a>
+<a class="navlink hide-sm" href="index.html#how">How it works</a>
+<a class="navlink hide-sm" href="index.html#take">What we take</a>
+<a class="navlink hide-sm" href="#top" aria-current="page">All services</a>
+<a class="btn btn-ink" href="index.html#quote">Get a price</a>
+</div>
+</nav>
+</header>
+
+
+<main>
+<section style="padding: 72px 0 56px">
+<div class="wrap">
+<span class="mono" data-reveal style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase">All services</span>
+<h1 class="disp" style="margin: 16px 0 24px; font-size: clamp(56px, 9vw, 132px); line-height: 0.86"><span class="h-line"><span>Hauling,</span></span><span class="h-line"><span style="--d: .1s">cleanouts</span></span><span class="h-line"><span style="--d: .2s">+ home help.</span></span></h1>
+<p data-reveal style="--d: .35s; margin: 0 0 32px; font-size: 19px; max-width: 560px">Everything we do around the house, in one place. Not sure which one you need? Text a photo to <a href="sms:+12032497940">(203) 249-7940</a> and we'll tell you.</p>
+<nav class="jump" aria-label="Services" data-reveal style="--d: .45s"><a href="#haul">Junk removal</a><a href="#cleanouts">Cleanouts + organizing</a><a href="#moving">Move-out + downsizing</a><a href="#furniture">Furniture assembly</a><a href="#donations">Donation runs</a><a href="#ewaste">E-waste drop-off</a><a href="#resell">We sell it for you</a><a href="#seasonal">Seasonal</a></nav>
+</div>
+</section>
+<section style="padding: 0 0 40px"><div class="wrap">
+<div class="svcrow" id="haul" data-reveal>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div class="mono" style="font-size: 13px; color: #5C5850">01</div>
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.92">Junk removal</h2>
+<p style="margin: 0; font-size: 18px; color: #5C5850; max-width: 420px">Flat price per truck load. Labor, hauling and dump fees included. You point, we carry.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px"><a class="btn btn-ink" href="index.html#quote">Get a price</a><a class="btn btn-line" href="index.html#sizes">See load prices</a></div>
+</div>
+<div><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px">What's included</div><ul class="inc"><li>Furniture and mattresses</li><li>Appliances</li><li>Boxes, bags and general clutter</li><li>Electronics and TVs</li><li>Yard waste and brush</li><li>Single items or whole rooms</li></ul></div>
+</div>
+<div class="svcrow" id="cleanouts" data-reveal>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div class="mono" style="font-size: 13px; color: #5C5850">02</div>
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.92">Cleanouts + organizing</h2>
+<p style="margin: 0; font-size: 18px; color: #5C5850; max-width: 420px">We don't stop at hauling. We clear the space, sort what stays, and leave it set up and usable.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px"><a class="btn btn-ink" href="index.html#quote">Get a price</a></div>
+</div>
+<div><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px">What's included</div><ul class="inc"><li>Garages</li><li>Basements</li><li>Attics and storage rooms</li><li>Sorting into keep, donate and toss</li><li>Sweeping out the space</li><li>Setting up shelving and bins</li></ul></div>
+</div>
+<div class="svcrow" id="moving" data-reveal>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div class="mono" style="font-size: 13px; color: #5C5850">03</div>
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.92">Move-out + downsizing</h2>
+<p style="margin: 0; font-size: 18px; color: #5C5850; max-width: 420px">Help for the big transitions, from a kid coming home after college to someone moving into a smaller place.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px"><a class="btn btn-ink" href="index.html#quote">Get a price</a></div>
+</div>
+<div><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px">What's included</div><ul class="inc"><li>Packing up rooms</li><li>Clearing out a college kid's room</li><li>Helping older residents downsize</li><li>Clearing what's left after a move</li><li>Getting a home ready to list</li></ul></div>
+</div>
+<div class="svcrow" id="furniture" data-reveal>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div class="mono" style="font-size: 13px; color: #5C5850">04</div>
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.92">Furniture assembly</h2>
+<p style="margin: 0; font-size: 18px; color: #5C5850; max-width: 420px">Old pieces taken apart so they fit out the door. New pieces put together once they arrive.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px"><a class="btn btn-ink" href="index.html#quote">Get a price</a></div>
+</div>
+<div><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px">What's included</div><ul class="inc"><li>Bed frames and dressers</li><li>Desks and shelving units</li><li>Flat-pack furniture</li><li>Outdoor furniture</li><li>Taking apart pieces for removal</li></ul></div>
+</div>
+<div class="svcrow" id="donations" data-reveal>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div class="mono" style="font-size: 13px; color: #5C5850">05</div>
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.92">Donation runs</h2>
+<p style="margin: 0; font-size: 18px; color: #5C5850; max-width: 420px">Usable things go to people who need them instead of the dump. Just tell us what you'd like donated.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px"><a class="btn btn-ink" href="index.html#quote">Get a price</a></div>
+</div>
+<div><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px">What's included</div><ul class="inc"><li>Goodwill drop-offs</li><li>Habitat for Humanity ReStore</li><li>Local charities</li><li>Sorting usable from unusable</li></ul></div>
+</div>
+<div class="svcrow" id="ewaste" data-reveal>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div class="mono" style="font-size: 13px; color: #5C5850">06</div>
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.92">E-waste drop-off</h2>
+<p style="margin: 0; font-size: 18px; color: #5C5850; max-width: 420px">Old electronics most people don't know what to do with, taken to proper recycling.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px"><a class="btn btn-ink" href="index.html#quote">Get a price</a></div>
+</div>
+<div><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px">What's included</div><ul class="inc"><li>TVs and monitors</li><li>Computers and laptops</li><li>Printers</li><li>Cords, cables and chargers</li></ul></div>
+</div>
+<div class="svcrow" id="resell" data-reveal>
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+<div class="mono" style="font-size: 13px; color: #5C5850">07</div>
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.92">We sell it for you</h2>
+<p style="margin: 0; font-size: 18px; color: #5C5850; max-width: 420px">Have nicer things you don't want anymore? We photograph them, list them and deal with the buyers. You get the sale minus our cut.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px"><a class="btn btn-ink" href="index.html#quote">Get a price</a></div>
+</div>
+<div><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px">What's included</div><ul class="inc"><li>Furniture</li><li>Sports gear</li><li>Collectibles</li><li>Listed on Facebook Marketplace and eBay</li><li>We handle messages and pickups</li></ul></div>
+</div>
+</div></section>
+<section id="seasonal" style="padding: 56px 0 0"><div class="wrap">
+<div data-reveal style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; border-top: 2px solid #171614; padding-top: 24px; margin-bottom: 28px">
+<h2 class="disp" style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 0.92">Seasonal work</h2>
+<span style="font-size: 15px; color: #5C5850">Book ahead. Spots fill up fast around the holidays and after storms.</span>
+</div>
+<ol class="seasons" data-reveal style="list-style: none; margin: 0; padding: 0">
+<li data-m="12"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">December</div><h3 style="margin: 10px 0 8px; font-size: 20px; font-weight: 600">Holiday decorations</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 15px"><li style="padding: 4px 0">Putting up lights and decorations</li><li style="padding: 4px 0">Hauling away boxes and packaging after the holidays</li></ul></li>
+<li data-m="1"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">January</div><h3 style="margin: 10px 0 8px; font-size: 20px; font-weight: 600">Christmas tree pickup</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 15px"><li style="padding: 4px 0">From the curb or right out of the living room</li></ul></li>
+<li data-m="12,1,2"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">Winter</div><h3 style="margin: 10px 0 8px; font-size: 20px; font-weight: 600">Shoveling</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 15px"><li style="padding: 4px 0">Walkways</li><li style="padding: 4px 0">Front steps</li></ul></li>
+<li data-m="3,4,5"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">Spring</div><h3 style="margin: 10px 0 8px; font-size: 20px; font-weight: 600">Spring cleanup</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 15px"><li style="padding: 4px 0">Spring cleaning</li><li style="padding: 4px 0">Patio furniture out of storage</li><li style="padding: 4px 0">Yard debris and brush</li></ul></li>
+<li data-m="9,10,11"><span class="nowtag mono">Booking now</span><div class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em">Fall</div><h3 style="margin: 10px 0 8px; font-size: 20px; font-weight: 600">Fall cleanup</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 15px"><li style="padding: 4px 0">Leaf cleanup</li><li style="padding: 4px 0">Outdoor furniture put away</li><li style="padding: 4px 0">Grills stored for winter</li></ul></li>
+</ol>
+<div data-reveal style="margin-top: 32px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; border-top: 1px dashed #6E6A62; padding-top: 20px">
+<span class="mono" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; background: #171614; color: #ECE8DF; padding: 3px 8px">Coming soon</span>
+<span style="font-size: 17px"><strong style="font-weight: 600">Power washing</strong> <span style="color: #5C5850">for decks, patios and driveways.</span></span>
+</div>
+</div></section>
+<section style="background: #171614; color: #ECE8DF; padding: 80px 0; margin-top: 96px"><div class="wrap" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
+<h2 class="disp" style="margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 0.9">Send a photo.<br>Get a number.</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="btn btn-accent" href="index.html#quote">Get a price</a><a class="btn" style="background: transparent; color: #ECE8DF; border-color: #6E6A62" href="sms:+12032497940">Text (203) 249-7940</a></div>
+</div></section>
+</main>
+<footer style="padding: 72px 0 32px">
+<div class="wrap">
+<div class="foot" data-reveal style="border-top: 2px solid #171614; padding-top: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: #5C5850">Call or text</span><a href="tel:+12032497940" style="text-decoration: none">(203) 249-7940</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: #5C5850">Email</span><a href="mailto:[EMAIL]" style="text-decoration: none">[EMAIL]</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: #5C5850">Area</span><span>[SERVICE AREA]</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: #5C5850">Hours</span><span>[HOURS]</span></div>
+</div>
+<div class="disp" data-reveal style="--d: .1s; font-size: clamp(64px, 14vw, 220px); line-height: 0.8; margin-top: 72px; font-variation-settings: 'wdth' 62">Haul &amp; Help</div>
+<div class="mono" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #5C5850; margin-top: 24px"><span>© 2026 Haul &amp; Help</span><a href="#top">Back to top</a></div>
+</div>
+</footer>
+</div>
+<script>{
+const m=new Date().getMonth()+1;
+for(const li of document.querySelectorAll('.seasons>li'))if(li.dataset.m.split(',').map(Number).includes(m))li.classList.add('now');
+const t=document.querySelectorAll('[data-reveal]');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});t.forEach(el=>io.observe(el))}else t.forEach(el=>el.classList.add('in'));
+}</script>
+</body>
+</html>
